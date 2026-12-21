@@ -6,7 +6,7 @@ from typing import Annotated
 import bcrypt
 import jwt
 from fastapi import Depends
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -17,10 +17,12 @@ from app.modelos import Usuario, ahora_utc
 
 SesionBD = Annotated[Session, Depends(obtener_sesion)]
 
-# tokenUrl es la ruta que usa el botón "Authorize" de Swagger.
+# Autenticación mediante token JWT.
 # auto_error=False permite responder con nuestra estructura de error.
-_esquema = OAuth2PasswordBearer(tokenUrl="token", auto_error=False,
-                                description="Escriba su usuario y contraseña.")
+_esquema = HTTPBearer(
+    auto_error=False,
+    description="Ingrese su token JWT."
+)
 
 
 def generar_hash(contrasena: str) -> str:
@@ -58,10 +60,15 @@ def crear_token(cuenta: Usuario) -> str:
     return jwt.encode(contenido, config.SECRET_KEY, algorithm=config.ALGORITMO_JWT)
 
 
-def obtener_usuario_actual(sesion: SesionBD,
-                           token: Annotated[str | None, Depends(_esquema)]) -> Usuario:
-    if not token:
+def obtener_usuario_actual(
+    sesion: SesionBD,
+    credenciales: Annotated[HTTPAuthorizationCredentials | None, Depends(_esquema)]
+) -> Usuario:
+    if not credenciales:
         raise ErrorAPI(401, "Falta el token de acceso. Inicie sesión")
+
+    token = credenciales.credentials
+
     try:
         contenido = jwt.decode(token, config.SECRET_KEY, algorithms=[config.ALGORITMO_JWT],
                                options={"require": ["sub", "exp"]})
