@@ -5,8 +5,8 @@ import tempfile
 # La configuración se lee al importar la app, así que se define antes.
 os.environ["SECRET_KEY"] = secrets.token_urlsafe(48)
 os.environ["DATABASE_URL"] = os.getenv("PRUEBAS_DATABASE_URL") or f"sqlite:///{tempfile.mkdtemp()}/prueba.db"
-os.environ["ADMIN_USUARIO"], os.environ["ADMIN_CONTRASENA"] = "admin", secrets.token_urlsafe(12)
-os.environ["DEMO_USUARIO"], os.environ["DEMO_CONTRASENA"] = "demo", secrets.token_urlsafe(12)
+os.environ["ADMIN_USUARIO"], os.environ["ADMIN_CONTRASENA"] = "adrian", secrets.token_urlsafe(12)
+os.environ["DEMO_USUARIO"], os.environ["DEMO_CONTRASENA"] = "jhair", secrets.token_urlsafe(12)
 
 import pytest
 from fastapi.testclient import TestClient

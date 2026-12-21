@@ -16,7 +16,7 @@ from app.rutas import analisis, autenticacion, knn, usuarios
 from app.seguridad import SesionBD
 
 DESCRIPCION = """
-Clasifica o predice observaciones según sus **K vecinos más cercanos**.
+Clasifica observaciones según sus **K vecinos más cercanos (KNN)**.
 
 **Para probarla:** pulse *Authorize*, escriba su usuario y contraseña, abra
 `POST /knn/clasificacion` y pulse *Try it out*: el ejemplo ya viene completo.
@@ -33,7 +33,7 @@ async def ciclo_de_vida(_: FastAPI):
 
 
 app = FastAPI(
-    title="API KNN", version="1.0.0", description=DESCRIPCION, lifespan=ciclo_de_vida,
+    title="API KNN - Adrián", version="1.0.0", description=DESCRIPCION, lifespan=ciclo_de_vida,
     responses={codigo: {"model": RespuestaError, "description": texto} for codigo, texto in {
         401: "Credenciales incorrectas, o token ausente o inválido",
         403: "Sin permisos",

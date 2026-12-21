@@ -44,6 +44,6 @@ def preparar_base_datos(intentos: int = 5) -> None:
             time.sleep(3)
     with SesionLocal() as sesion:
         _crear_si_falta(sesion, config.ADMIN_USUARIO, config.ADMIN_CONTRASENA,
-                        "Administrador", "administrador")
+                        config.ADMIN_NOMBRE, "administrador")
         _crear_si_falta(sesion, config.DEMO_USUARIO, config.DEMO_CONTRASENA,
-                        "Usuario de prueba", "usuario")
+                        config.DEMO_NOMBRE, "usuario")

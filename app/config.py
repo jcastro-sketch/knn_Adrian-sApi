@@ -33,13 +33,15 @@ if len(SECRET_KEY) < 32:
 ALGORITMO_JWT = "HS256"
 MINUTOS_TOKEN = int(os.getenv("MINUTOS_TOKEN", "60"))
 
-DATABASE_URL = _normalizar_url_bd(os.getenv("DATABASE_URL", "").strip() or "sqlite:///./knn.db")
+DATABASE_URL = _normalizar_url_bd(_obligatoria("DATABASE_URL"))
 
 # Cuentas que se crean al arrancar si todavía no existen.
 ADMIN_USUARIO = os.getenv("ADMIN_USUARIO", "").strip()
 ADMIN_CONTRASENA = os.getenv("ADMIN_CONTRASENA", "")
+ADMIN_NOMBRE = os.getenv("ADMIN_NOMBRE", "").strip() or "Administrador"
 DEMO_USUARIO = os.getenv("DEMO_USUARIO", "").strip()
 DEMO_CONTRASENA = os.getenv("DEMO_CONTRASENA", "")
+DEMO_NOMBRE = os.getenv("DEMO_NOMBRE", "").strip() or "Usuario de prueba"
 
 # Orígenes que pueden consumir la API desde un navegador, separados por comas.
 ORIGENES_CORS = [o.strip() for o in os.getenv("ORIGENES_CORS", "*").split(",") if o.strip()]

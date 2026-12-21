@@ -1,6 +1,6 @@
-# Vecinos: API REST para K vecinos más cercanos (KNN)
+# KNN de Adrián: API REST para K vecinos más cercanos
 
-Clasifica observaciones o predice valores numéricos a partir de sus vecinos más cercanos.
+Clasifica observaciones según la clase de sus vecinos más cercanos, con distancia euclidiana.
 Incluye API en FastAPI, base de datos, autenticación JWT con dos roles e interfaz web.
 
 ## Ejecutar en su equipo (Windows, XAMPP y Visual Studio Code)
@@ -20,7 +20,8 @@ copy .env.example .env
 ```
 
 4. Abra `.env`. Pegue en `SECRET_KEY` el texto que mostró el último comando y escriba `ADMIN_CONTRASENA` y
-   `DEMO_CONTRASENA` (8 caracteres o más). Guarde.
+   `DEMO_CONTRASENA` (8 caracteres o más). Guarde. Las cuentas iniciales son `adrian` (administrador)
+   y `jhair` (usuario).
 5. Inicie la aplicación:
 
 ```powershell
@@ -57,6 +58,9 @@ La interfaz queda en `/` y la API en la misma dirección, documentada en `/docs`
 El plan gratuito de Render apaga el servicio tras 15 minutos sin visitas y tarda cerca de un minuto
 en despertar. Ábralo unos minutos antes de una demostración. Los datos están en Neon, así que no se pierden.
 
+**Base de datos:** en el equipo local se usa MySQL (XAMPP); en el servidor, PostgreSQL. `DATABASE_URL` es obligatoria
+para que la aplicación nunca guarde los datos en un archivo que Render borraría.
+
 **Por qué PostgreSQL en el servidor:** el disco del plan gratuito de Render se borra en cada reinicio, por lo que SQLite perdería
 los registros. PostgreSQL vive fuera del servidor web, garantiza transacciones y guarda en columnas JSON los
 resultados, cuya forma cambia según el tipo de análisis.
@@ -78,7 +82,7 @@ app/
   inicio.py          Crea las tablas y las cuentas iniciales
   rutas/             Endpoints: autenticacion, usuarios, knn, analisis
   servicios/knn.py   Algoritmo KNN
-  ejemplos/          iris.csv y viviendas.csv (datos ficticios)
+  ejemplos/          iris.csv y estudiantes.csv (datos de ejemplo)
 web/                 Interfaz en HTML, CSS y JavaScript
 pruebas/             Pruebas automáticas
 render.yaml          Configuración del despliegue
@@ -92,9 +96,7 @@ render.yaml          Configuración del despliegue
 | POST | `/registro` | Público | Crear una cuenta con rol usuario |
 | GET | `/perfil` | Con sesión | Ver la cuenta propia |
 | POST | `/knn/clasificacion` | Con sesión | Clasificar observaciones |
-| POST | `/knn/regresion` | Con sesión | Predecir valores numéricos |
-| POST | `/knn/mejor-k` | Con sesión | Comparar valores de k |
-| GET | `/knn/ejemplos/{nombre}` | Con sesión | Datos de ejemplo: `iris`, `viviendas` |
+| GET | `/knn/ejemplos/{nombre}` | Con sesión | Datos de ejemplo: `iris`, `estudiantes` |
 | GET | `/analisis` | Con sesión | Historial propio; el administrador ve todo |
 | GET, DELETE | `/analisis/{id}` | Dueño o administrador | Consultar o eliminar |
 | GET, POST | `/usuarios` | Administrador | Listar o crear |
@@ -107,7 +109,7 @@ Ejemplo desde otro programa:
 import requests
 
 URL = "https://SU-SERVICIO.onrender.com"
-r = requests.post(f"{URL}/login", json={"usuario": "demo", "contrasena": "..."})
+r = requests.post(f"{URL}/login", json={"usuario": "jhair", "contrasena": "..."})
 token = r.json()["resultados"]["token_acceso"]
 r = requests.post(f"{URL}/knn/clasificacion", headers={"Authorization": f"Bearer {token}"}, json={
     "variables": ["horas_estudio", "asistencia"],
@@ -129,5 +131,4 @@ pip install -r requirements-dev.txt
 python -m pytest pruebas
 ```
 
-Comprueban permisos, validaciones y errores, y que el algoritmo propio dé los mismos resultados que scikit-learn
-con las cuatro métricas de distancia.
+Comprueban permisos, validaciones y errores, y que el algoritmo propio dé los mismos resultados que scikit-learn.

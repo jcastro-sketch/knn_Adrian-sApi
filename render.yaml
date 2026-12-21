@@ -14,11 +14,15 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: ADMIN_USUARIO
-        value: admin
+        value: adrian
+      - key: ADMIN_NOMBRE
+        value: Adrián
       - key: ADMIN_CONTRASENA
         sync: false
       - key: DEMO_USUARIO
-        value: demo
+        value: jhair
+      - key: DEMO_NOMBRE
+        value: Jhair
       - key: DEMO_CONTRASENA
         sync: false
       - key: MINUTOS_TOKEN
