@@ -96,3 +96,38 @@ dialog::backdrop { background: rgb(20 28 56 / .55); } dialog form { display: gri
   .acceso { grid-template-columns: minmax(0, 1fr); } .acceso-dibujo { display: none; }
   .filtros label { width: auto; flex: 1; }
 }
+
+/* Visualización compacta de los resultados KNN */
+.knn-panel { margin: 1.25rem 0; padding: clamp(.8rem, 2vw, 1.25rem); border: 1px solid var(--linea);
+  border-radius: 10px; background: #fff; display: grid; gap: .85rem; min-width: 0; }
+.knn-panel h3 { margin: .35rem 0 0; }
+.knn-resumen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem;
+  padding: .8rem 1rem; background: #e8effb; border-radius: 7px; border-left: 4px solid #2874c6; }
+.knn-resumen > div { display: grid; min-width: 0; }
+.knn-prediccion { font-size: 1.45rem; color: var(--marino); overflow-wrap: anywhere; }
+.knn-voto-destacado strong { font-size: 1.1rem; }
+.knn-selectores { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.knn-selectores select { font-size: .9rem; }
+.knn-figura { min-width: 0; padding: .3rem 0; }
+.knn-dispersion { display: block; width: 100%; max-width: 680px; height: auto; margin: auto; }
+.knn-dispersion text { fill: var(--tinta-2); font-size: 12px; font-family: Atkinson, system-ui, sans-serif; }
+.knn-rejilla { stroke: #e4e7ef; stroke-width: 1; }
+.knn-ejes { fill: none; stroke: #aab5ca; }
+.knn-conexion { stroke: #5b6885; stroke-width: 1.5; stroke-dasharray: 5 3; opacity: .8; }
+.knn-leyenda { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .85rem; max-height: 9rem; overflow: auto; }
+.knn-leyenda span { display: flex; align-items: center; gap: .4rem; overflow-wrap: anywhere; min-width: 0; }
+.knn-leyenda i { width: .8rem; height: .8rem; border-radius: 50%; flex: none; }
+.knn-leyenda .knn-nuevo { background: #f5be44; border: 1px solid var(--tinta); border-radius: 2px; transform: rotate(45deg) scale(.8); }
+.knn-leyenda .knn-vecino { border: 2px solid var(--tinta); }
+.knn-panel .ayuda { margin: 0; }
+.knn-votos { display: grid; gap: .7rem; max-height: 20rem; overflow: auto; }
+.knn-voto-etiqueta { display: flex; justify-content: space-between; gap: .6rem; margin-bottom: .25rem; font-size: .9rem; }
+.knn-voto-etiqueta span { min-width: 0; overflow-wrap: anywhere; }
+.knn-voto-etiqueta strong { white-space: nowrap; }
+.knn-barra { height: .65rem; background: #e8ebf2; border-radius: 8px; overflow: hidden; }
+.knn-barra > div { height: 100%; border-radius: inherit; }
+.knn-explicacion { background: #f2f4f9; border-radius: 6px; padding: .8rem; overflow-wrap: anywhere; }
+@media (max-width: 46rem) {
+  .knn-figura { overflow-x: auto; }
+  .knn-dispersion { min-width: 460px; }
+}

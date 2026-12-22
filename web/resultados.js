@@ -1,6 +1,8 @@
 // Presentación de un análisis, recién ejecutado o abierto desde el historial.
 import { celdaNum, el, fecha, porcentaje, tabla } from "./util.js";
 
+import { graficoVecinos } from "./graficos.js";
+
 const num = (texto) => ({ texto, num: true });
 
 export const describirParametros = (p) => `k = ${p.k}`;
@@ -8,11 +10,13 @@ export const describirParametros = (p) => `k = ${p.k}`;
 function seccionPredicciones({ datos, resultados }) {
   const { variables } = datos;
   const vecinos = el("div");
+  const grafico = el("div");
   let filas;
 
   function mostrar(i) {
     const p = resultados.predicciones[i];
     filas.forEach((f, j) => f.setAttribute("aria-selected", j === i));
+    grafico.replaceChildren(graficoVecinos(datos, p));
     vecinos.replaceChildren(el("h3", null, `Vecinos de la observación nueva ${p.observacion}`),
       tabla(["Observación conocida", num("Distancia"), "Clase"],
         p.vecinos.map((v) => el("tr", null, el("td", null, v.observacion), celdaNum(v.distancia), el("td", null, v.clase)))));
@@ -27,7 +31,7 @@ function seccionPredicciones({ datos, resultados }) {
 
   return el("section", null, el("h2", null, "Predicciones"),
     resultados.predicciones.length > 1 && el("p", { class: "ayuda" }, "Elija una fila para ver sus vecinos."),
-    tabla(["N.º", ...variables.map(num), "Clase predicha", num("Votos")], filas), vecinos);
+    tabla(["N.º", ...variables.map(num), "Clase predicha", num("Votos")], filas), grafico, vecinos);
 }
 
 /** analisis: { id, nombre, parametros, datos, resultados, ejecutado_en, usuario } */
